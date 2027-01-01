@@ -1,0 +1,505 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+:root {
+    --primary: #4f46e5;
+    --dark: #151b35;
+    --white: #ffffff;
+    --background: #f5f7fc;
+    --text: #111827;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 22px 7%;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 20px 55px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 18px;
+    margin-bottom: 22px;
+
+    background: #e8eaff;
+    color: var(--primary);
+
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    max-width: 580px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* ==============================
+   PRICING GRID
+============================== */
+
+.pricing-container {
+    width: calc(100% - 40px);
+    max-width: 1150px;
+    margin: 15px auto 0;
+
+    display: grid;
+
+    /* Three equal-width columns */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    /* Equal-height pricing cards */
+    align-items: stretch;
+}
+
+
+/* ==============================
+   PRICING CARDS
+============================== */
+
+.pricing-box {
+    position: relative;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    padding: 35px 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    /* Prevent horizontal overflow */
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.pricing-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.plan-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.pricing-box h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 65px;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   PRICE
+============================== */
+
+.price {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.price span {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.pricing-box hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   PLAN FEATURES
+============================== */
+
+.pricing-box h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.features li::before {
+    content: "✓";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    background: #eef2ff;
+    color: var(--primary);
+
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   PLAN BUTTONS
+============================== */
+
+.plan-button {
+    width: 100%;
+
+    /* Align buttons at the bottom */
+    margin-top: auto;
+
+    padding: 14px 12px;
+
+    background: #eef2ff;
+    color: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background 0.3s ease,
+                color 0.3s ease;
+}
+
+.plan-button:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.plan-button:focus-visible,
+nav a:focus-visible,
+.logo:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 4px;
+}
+
+
+/* ==============================
+   FEATURED STANDARD PLAN
+============================== */
+
+.featured {
+    background: linear-gradient(
+        145deg,
+        #20264b,
+        #11162e
+    );
+
+    color: var(--white);
+    border-color: #20264b;
+}
+
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 7px 20px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.featured .plan-label {
+    color: #a5b4fc;
+}
+
+.featured .description,
+.featured .price span {
+    color: #cbd5e1;
+}
+
+.featured hr {
+    border-color: #39415c;
+}
+
+.featured .features li::before {
+    background: #373b70;
+    color: #c7d2fe;
+}
+
+.featured .plan-button {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.featured .plan-button:hover {
+    background: #6366f1;
+}
+
+
+/* ==============================
+   BENEFITS SECTION
+============================== */
+
+.benefits {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 30px;
+    padding: 45px 20px;
+
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+    padding: 25px 20px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer p + p {
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+
+    .pricing-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 20px;
+    }
+
+    .pricing-box {
+        padding: 30px 24px;
+    }
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 45px 18px 35px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero h1 br {
+        display: none;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .pricing-container {
+        width: calc(100% - 32px);
+
+        /* Single column on mobile */
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 30px;
+    }
+
+    .pricing-box {
+        padding: 30px 24px;
+    }
+
+    .description {
+        min-height: auto;
+    }
+
+    .price {
+        font-size: 42px;
+    }
+
+    .benefits {
+        gap: 15px 20px;
+    }
+}
+
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .pricing-box,
+    .plan-button,
+    nav a {
+        transition: none;
+    }
+
+    .pricing-box:hover {
+        transform: none;
+    }
+}
